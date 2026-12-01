@@ -19,18 +19,26 @@ resource "aws_vpc_security_group_ingress_rule" "alb_http" {
 }
 
 
-//EGRESS RULE TO FROWARD THE TRAFFIC  TO THE WEB TIER
+// HTTPS from the internet: the only port that serves traffic.
+// Port 80 above only redirects to 443 (see the http listener in alb.tf).
 resource "aws_vpc_security_group_ingress_rule" "alb_https" {
   security_group_id = aws_security_group.alb.id
-  description       = "egress rule to move the traffic to the web"
+  description       = "HTTPS from anywhere"
+  cidr_ipv4         = "0.0.0.0/0"
+  from_port         = 443
+  to_port           = 443
+  ip_protocol       = "tcp"
+}
 
+// The ALB forwards to the web tier on port 80, and nowhere else.
+resource "aws_vpc_security_group_egress_rule" "alb_to_web" {
+  security_group_id            = aws_security_group.alb.id
+  description                  = "HTTP to the web tier only"
   referenced_security_group_id = aws_security_group.web.id
   from_port                    = 80
   to_port                      = 80
   ip_protocol                  = "tcp"
 }
-
-
 
 # --- TIer 2 : Web tier , only from the ALB
 

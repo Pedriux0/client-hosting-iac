@@ -32,3 +32,16 @@ variable "db_username" {
   type        = string
   default     = "dbadmin"
 }
+
+# Web tier
+variable "web_instance_type" {
+  description = "EC2 instance type for the web tier"
+  type        = string
+  default     = "t3.micro"
+}
+
+variable "web_image_tag" {
+  description = "Tag of the image in the ECR repository to run (tags are immutable)"
+  type        = string
+  default     = "v1"
+}

@@ -1,0 +1,37 @@
+#!/bin/bash
+# Boot script for the web tier (spec: container-web-tier, requirement 5).
+# Installs Docker, logs in to ECR with the instance role's temporary
+# credentials, pulls the image and runs it on port 80.
+# No AWS keys appear here: credentials come from the instance profile.
+set -uo pipefail
+exec > >(tee -a /var/log/web-bootstrap.log) 2>&1
+
+REGION="${region}"
+REPO="${repository_url}"
+IMAGE="$REPO:${image_tag}"
+REGISTRY="$${REPO%%/*}"
+
+retry() { # retry <attempts> <delay-seconds> <what> <command...>
+  local attempts=$1 delay=$2 what=$3; shift 3
+  for i in $(seq 1 "$attempts"); do
+    if "$@"; then return 0; fi
+    echo "$what failed (attempt $i of $attempts)"
+    sleep "$delay"
+  done
+  echo "ERROR: $what failed after $attempts attempts, stopping bootstrap"
+  return 1
+}
+
+install_docker() { timeout 300 dnf install -y docker && systemctl enable --now docker; }
+ecr_login() { aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"; }
+pull_image() { timeout 300 docker pull "$IMAGE"; }
+run_container() {
+  docker rm -f web >/dev/null 2>&1
+  docker run -d --name web --restart unless-stopped -p 80:80 "$IMAGE"
+}
+
+retry 3 10 "Docker installation" install_docker || exit 1
+retry 3 10 "ECR authentication" ecr_login || exit 1
+retry 3 10 "Image pull" pull_image || exit 1
+retry 3 10 "Container start" run_container || exit 1
+echo "Web container is running: $IMAGE"

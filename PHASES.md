@@ -89,7 +89,7 @@ pulls and runs the image.
 
 *Status:* Specced as `container-web-tier` (requirements approved). ECR goes in
 `persistent/` so images survive ephemeral destroy cycles; the EC2/ASG web tier
-goes in `ephemeral/`. Not yet written or applied.
+goes in `ephemeral/`. Written (ECR, launch template, Auto Scaling group, ECR pull role, user data, Dockerfile); not applied. The instances use the public subnets because there is no NAT gateway, and accept traffic only from the ALB.
 
 *Why:* Without containers, instances built weeks apart drift to different package
 versions. The image is a fixed artifact — what ran in testing runs in production.
