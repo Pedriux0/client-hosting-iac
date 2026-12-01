@@ -42,13 +42,21 @@ Why the infrastructure is built the way it is. Each section covers what was deci
 
 **Trade-off:** None significant.
 
-## 6. Move Terraform state to HCP Terraform (planned)
+## 6. Connect the repository to HCP Terraform
 
-**What:** State is stored today in a self-managed S3 backend with native locking. The plan (Phase 8 in [PHASES.md](PHASES.md)) is to connect the layers to HCP Terraform, signed in with GitHub.
+**What:** The repository is connected to HCP Terraform, which reports a status on each commit. State itself is still stored in the self-managed S3 backend with native locking. Moving state to HCP Terraform is Phase 8 in [PHASES.md](PHASES.md).
 
-**Why:** HCP Terraform makes runs and state easier to track, and makes it easier to integrate with other services.
+**Why:** HCP Terraform makes runs easier to track, and makes it easier to integrate with other services.
 
-**Trade-off:** Building the S3 backend first takes longer, but it shows what the managed service does underneath, and the migration itself shows how to move foundational infrastructure without losing state.
+**Trade-off:** Two places describe the infrastructure until the state migration is done. Building the S3 backend first takes longer, but it shows what the managed service does underneath, and the migration itself shows how to move foundational infrastructure without losing state.
+
+## 7. Run the web tier in the public subnets, behind the load balancer
+
+**What:** The web instances run in the public subnets with public IPs, but their security group accepts traffic only from the load balancer's security group.
+
+**Why:** The instances must reach ECR to pull their image. The private subnets have no route out (decision 2), and a NAT gateway costs about $32 a month.
+
+**Trade-off:** Each instance has a public IPv4 address, which AWS bills hourly, and the network layer is no longer the only protection: the security group is. CI checks that no security group except the load balancer's is open to the internet.
 
 ## Working practices
 
