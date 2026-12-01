@@ -16,3 +16,6 @@ crash.*.log
 # Editor
 .vscode/
 .idea/
+# Python caches from the CI checks
+__pycache__/
+.pytest_cache/

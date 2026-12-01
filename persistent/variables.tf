@@ -15,32 +15,11 @@ variable "vpc_cidr" {
   type        = string
   default     = "10.0.0.0/16"
 }
-#The cost of the VPC is around 32 CAD - monthly 
-variable "enable_nat_gateway" {
-  description = "Create a NAT Gateway for private subnets"
-  type        = bool
-  default     = false
-}
-
-#Enviroments 
-variable "environments" {
-  description = "List of environments to create"
-  type        = list(string)
-  default     = ["dev", "staging", "prod"]
-}
-
 #DNS 
 variable "domain_name" {
   description = "Domain name for the app"
   type        = string
   default     = "app.daily-bugglespiderman.com"
-}
-
-#Instances class for the RDS
-variable "db_instance_class" {
-  description = "RDS instances class"
-  type        = string
-  default     = "db.t3.micro"
 }
 
 #Db name 
