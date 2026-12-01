@@ -5,7 +5,7 @@ Reproducible, secured hosting for client websites on AWS, written in Terraform.
 **Before:** every new client meant hand-building a VPS: provisioning, NGINX, SSL, firewall rules and deployment. It was slow, error-prone and different every time.
 **After:** a complete, secured environment comes up from Terraform and can be torn down cleanly when it's idle.
 
-> Status: work in progress. The code is written and `terraform validate` passes in both layers. Nothing has been applied yet. See [PHASES#1](PHASES%231) for the roadmap.
+> Status: work in progress. The code is written and `terraform validate` passes in both layers. Nothing has been applied yet. See [PHASES.md](PHASES.md) for the roadmap and [DECISIONS.md](DECISIONS.md) for the design decisions.
 
 ---
 
@@ -112,8 +112,8 @@ persistent/    acm.tf · alb.tf · network.tf · secrets.tf · security-groups.t
                outputs.tf · variables.tf · terraform.tf
 ephemeral/     database.tf · variables.tf · terraform.tf (backend + remote state)
 .kiro/         specs (lifecycle-split, waf-protection, container-web-tier) and steering rules
-PHASES#1       roadmap and per-phase status
-Comments.md    lessons learned
+PHASES.md      roadmap and per-phase status
+DECISIONS.md   design decisions and trade-offs
 ```
 
 ---
