@@ -170,6 +170,8 @@ terraform destroy
 
 The code is the product: the infrastructure doesn't need to run all the time.
 
+- **Cost gate in CI:** every pull request gets a monthly estimate from the code at list prices, and fails if it's over the approved ceiling. See [docs/cost.md](docs/cost.md).
+
 - `ephemeral/` (RDS and the web tier) is destroyed whenever it isn't in use.
 - The NAT gateway (about $32/month) is disabled by default. VPC endpoints are the planned cheaper option.
 - RDS and EC2 use the smallest burstable sizes (`db.t3.micro`, `t3.micro`), with backup retention of 1 day.

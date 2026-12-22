@@ -57,7 +57,7 @@ jobs:
           tflint --config="$GITHUB_WORKSPACE/.tflint.hcl" --format=compact
 
   checks:
-    name: Public-ports check and tests
+    name: Public-ports check, cost gate and tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -78,6 +78,9 @@ jobs:
 
       - name: Public-ports check
         run: python scripts/public_ports_check.py persistent ephemeral
+
+      - name: Cost gate
+        run: python scripts/cost_check.py persistent ephemeral
 
   gitleaks:
     name: Secret scan (gitleaks)

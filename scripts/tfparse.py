@@ -45,6 +45,7 @@ class Resource:
 class Module:
     resources: list[Resource] = field(default_factory=list)
     variables: dict[str, object] = field(default_factory=dict)
+    locals: dict[str, object] = field(default_factory=dict)
 
     def of_type(self, *types: str) -> list[Resource]:
         return [r for r in self.resources if r.type in types]
@@ -69,12 +70,30 @@ def load(*dirs: str | Path) -> Module:
                 for rtype, named in block.items():
                     for rname, attrs in named.items():
                         module.resources.append(Resource(clean(rtype), clean(rname), clean(attrs), str(path)))
+            for block in data.get("locals", []):
+                module.locals.update(clean(block))
             for block in data.get("variable", []):
                 for vname, attrs in block.items():
                     attrs = clean(attrs)
                     if "default" in attrs:
                         module.variables[clean(vname)] = attrs["default"]
     return module
+
+
+LENGTH_OF_LOCAL = re.compile(r"^\$\{length\(local\.([A-Za-z0-9_-]+)\)\}$")
+
+
+def count_of(module: Module, resource: Resource) -> int | None:
+    """How many copies a resource's `count` creates; None if it can't be worked out."""
+    value = resource.attrs.get("count")
+    if value is None:
+        return 1
+    if isinstance(value, int):
+        return value
+    m = LENGTH_OF_LOCAL.match(str(value))
+    if m and isinstance(module.locals.get(m.group(1)), list):
+        return len(module.locals[m.group(1)])
+    return None
 
 
 def referenced(value) -> set[str]:

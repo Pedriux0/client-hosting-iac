@@ -1,0 +1,68 @@
+{
+  "region": "us-east-1",
+  "currency": "USD",
+  "hours_per_month": 730,
+  "note": "On-demand list prices for us-east-1, without any free tier or credits. Each price was read from AWS's public Price List files (no account needed). Update a price by changing usd, source and date together.",
+  "prices": {
+    "alb.hour": {
+      "usd": 0.0225,
+      "unit": "per Application Load Balancer-hour",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSELB/current/us-east-1/index.json (usagetype LoadBalancerUsage)",
+      "date": "2026-11-25"
+    },
+    "public_ipv4.hour": {
+      "usd": 0.005,
+      "unit": "per in-use public IPv4 address-hour",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonVPC/current/us-east-1/index.json (usagetype USE1-PublicIPv4:InUseAddress)",
+      "date": "2026-11-30"
+    },
+    "ec2.t3.micro.hour": {
+      "usd": 0.0104,
+      "unit": "per on-demand Linux instance-hour",
+      "source": "https://b0.p.awsstatic.com/pricing/2.0/meteredUnitMaps/ec2/USD/current/ec2-ondemand-without-sec-sel/US%20East%20(N.%20Virginia)/Linux/index.json (t3.micro)",
+      "date": "2026-11-24"
+    },
+    "ebs.gp3.gb_month": {
+      "usd": 0.08,
+      "unit": "per GB-month of gp3 storage",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/us-east-1/index.csv (usagetype EBS:VolumeUsage.gp3)",
+      "date": "2026-11-01"
+    },
+    "rds.mysql.db.t3.micro.hour": {
+      "usd": 0.017,
+      "unit": "per Single-AZ MySQL instance-hour",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.json (usagetype InstanceUsage:db.t3.micro)",
+      "date": "2026-11-27"
+    },
+    "rds.gp3.gb_month": {
+      "usd": 0.115,
+      "unit": "per GB-month of Single-AZ gp3 storage",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/us-east-1/index.json (usagetype RDS:GP3-Storage)",
+      "date": "2026-11-27"
+    },
+    "kms.key.month": {
+      "usd": 1.0,
+      "unit": "per customer managed key per month",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/awskms/current/us-east-1/index.json (usagetype us-east-1-KMS-Keys)",
+      "date": "2026-11-25"
+    },
+    "secretsmanager.secret.month": {
+      "usd": 0.4,
+      "unit": "per secret per month",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSSecretsManager/current/us-east-1/index.json (usagetype USE1-AWSSecretsManager-Secrets)",
+      "date": "2026-11-25"
+    },
+    "waf.web_acl.month": {
+      "usd": 5.0,
+      "unit": "per web ACL per month",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/awswaf/current/us-east-1/index.json (usagetype USE1-WebACL)",
+      "date": "2026-11-23"
+    },
+    "waf.rule.month": {
+      "usd": 1.0,
+      "unit": "per rule (managed rule groups count as one rule) per month",
+      "source": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/awswaf/current/us-east-1/index.json (usagetype USE1-Rule)",
+      "date": "2026-11-23"
+    }
+  }
+}
